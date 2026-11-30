@@ -14,6 +14,7 @@ public class BudgetContext : DbContext
     public DbSet<Account> Accounts { get; set; }
     public DbSet<ProjectedExpense> ProjectedExpenses { get; set; }
     public DbSet<MonthlyBudget> MonthlyBudgets { get; set; }
+    public DbSet<AccountBalance> AccountBalances { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -32,6 +33,16 @@ public class BudgetContext : DbContext
             .HasIndex(pe => new { pe.MonthlyBudgetId, pe.IsCatchAll })
             .IsUnique()
             .HasFilter("\"IsCatchAll\" = 1");
+
+        modelBuilder.Entity<AccountBalance>()
+            .HasIndex(b => new { b.AccountId, b.Date })
+            .IsUnique();
+
+        modelBuilder.Entity<AccountBalance>()
+            .HasOne(b => b.Account)
+            .WithMany()
+            .HasForeignKey(b => b.AccountId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Transaction>()
             .HasOne(t => t.Account)

@@ -64,7 +64,7 @@ export default function BudgetBuilder() {
             <div className="budget-table-header">
               <div className="budget-month-col">Month</div>
               <div className="budget-value-col">Income</div>
-              <div className="budget-value-col">Expense</div>
+              <div className="budget-value-col">Expenses</div>
               <div className="budget-value-col">Balance</div>
             </div>
           )}

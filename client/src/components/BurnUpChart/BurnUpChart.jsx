@@ -1,6 +1,5 @@
 import { useMemo, useState, useEffect } from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
-import './burnUpChart.css'
 
 const formatCurrency = (value) => new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -39,8 +38,7 @@ export default function BurnUpChart({ dataPoints = [] }) {
   }, [])
 
   return (
-    <div className="burnup-chart-container">
-      <h2>Expense Burn-Up</h2>
+    <div className="section">
       <ResponsiveContainer width="100%" height={isMobile ? 300 : 400}>
         <LineChart
           data={dataPoints}

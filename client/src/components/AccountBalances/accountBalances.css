@@ -1,0 +1,12 @@
+.account-balances-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.account-balances-empty {
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}

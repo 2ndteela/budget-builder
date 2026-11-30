@@ -7,6 +7,7 @@ import './budgetReport.css'
 import BreakDownChart from '../BreakDownChart/BreakDownChart'
 import Tabs from '../Tabs/Tabs'
 import CategoryTable from '../CategoryTable/CategoryTable'
+import AccountBalances from '../AccountBalances/AccountBalances'
 
 const formatCurrency = (amount) => new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -29,9 +30,13 @@ export default function BudgetReport() {
 
   if (loading) return <LoadingSpinner />
 
+  // Balances don't depend on monthly budgets, so the section shows even without any
+  const balanceSection = <AccountBalances />
+
   if (monthlyBudgets.length === 0) {
     return (
       <div className="budget-report">
+        {balanceSection}
         <p className="budget-report-empty">
           No monthly budgets in this date range. Create one in Planning and Management to see the analysis.
         </p>
@@ -44,40 +49,39 @@ export default function BudgetReport() {
 
   return (
     <div className="budget-report">
-      <div className="budget-summary">
-        <div style={{ width: '100%' }}>
-          <h2>Net Balance Summary</h2>
-          <table>
-            <thead>
-              <tr>
-                <th></th>
-                <th>Projected</th>
-                <th>Actual</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Income</td>
-                <td>{formatCurrency(analysis.projectedTotalIncome)}</td>
-                <td>{formatCurrency(analysis.totalIncome)}</td>
-              </tr>
-              <tr>
-                <td>Expense</td>
-                <td>{formatCurrency(analysis.projectedExpense)}</td>
-                <td>{formatCurrency(analysis.totalExpense)}</td>
-              </tr>
-              <tr>
-                <td>Balance</td>
-                <td className={getTotalClass(projectedBalance)}>
-                  {formatCurrency(projectedBalance)}
-                </td>
-                <td className={getTotalClass(netBalance)}>
-                  {formatCurrency(netBalance)}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      {balanceSection}
+      <div className="section budget-summary">
+        <h2 className="section-title">Net Balance Summary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Projected</th>
+              <th>Actual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Income</td>
+              <td>{formatCurrency(analysis.projectedTotalIncome)}</td>
+              <td>{formatCurrency(analysis.totalIncome)}</td>
+            </tr>
+            <tr>
+              <td>Expense</td>
+              <td>{formatCurrency(analysis.projectedExpense)}</td>
+              <td>{formatCurrency(analysis.totalExpense)}</td>
+            </tr>
+            <tr>
+              <td>Balance</td>
+              <td className={getTotalClass(projectedBalance)}>
+                {formatCurrency(projectedBalance)}
+              </td>
+              <td className={getTotalClass(netBalance)}>
+                {formatCurrency(netBalance)}
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <Tabs tabs={[

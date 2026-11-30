@@ -3,7 +3,7 @@
   padding: 1px 6px;
   background: var(--surface-panel);
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: var(--font-size-2xs);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -54,7 +54,7 @@
 }
 
 .category-row:hover {
-  background: linear-gradient(90deg, var(--bg-transparent-hover, var(--color-gray-transparent-hover)) 0%, rgba(255, 255, 255, 0.01) 100%);
+  background: linear-gradient(90deg, var(--bg-transparent-hover, var(--color-gray-transparent-hover)) 0%, transparent 100%);
 }
 
 .category-row td {
@@ -65,7 +65,7 @@
 .expand-icon {
   text-align: center;
   color: var(--text-subtle);
-  font-size: 16px;
+  font-size: var(--font-size-lg);
 }
 
 .category-color {
@@ -95,17 +95,17 @@
 
 .projected-expense-row {
   background: var(--surface-raised);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .transaction-nested td {
   background: var(--surface-raised);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
-.nested-indent {
-  padding-left: 32px !important;
+.budget-table td.nested-indent {
+  padding-left: 32px;
 }
 
 /* Repeat charges collapse into one row per title; this one opens the dated breakdown */
@@ -122,7 +122,7 @@
   display: inline-block;
   width: 14px;
   color: var(--text-subtle);
-  font-size: 10px;
+  font-size: var(--font-size-2xs);
 }
 
 .group-count {
@@ -130,11 +130,11 @@
   padding: 1px 6px;
   background: var(--surface-panel);
   color: var(--text-subtle);
-  font-size: 11px;
+  font-size: var(--font-size-2xs);
 }
 
-.nested-indent-deep {
-  padding-left: 64px !important;
+.budget-table td.nested-indent-deep {
+  padding-left: 64px;
 }
 
 /* Beat .category-row td so totals keep their sign color */
@@ -148,7 +148,7 @@
 
 @media (max-width: 768px) {
   .budget-table {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
   }
 
   .budget-table th,
@@ -156,12 +156,12 @@
     padding: 8px;
   }
 
-  .nested-indent {
-    padding-left: 20px !important;
+  .budget-table td.nested-indent {
+    padding-left: 20px;
   }
 
-  .nested-indent-deep {
-    padding-left: 40px !important;
+  .budget-table td.nested-indent-deep {
+    padding-left: 40px;
   }
 
   .month-tag {

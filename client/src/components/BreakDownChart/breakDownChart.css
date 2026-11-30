@@ -1,9 +1,3 @@
-.breakdown-chart-container {
-  padding: 20px;
-  background: var(--surface-raised);
-  margin-bottom: 30px;
-}
-
 .breakdown-chart-header {
   display: flex;
   justify-content: space-between;
@@ -12,11 +6,9 @@
   margin-bottom: 20px;
 }
 
-.breakdown-chart-header h2 {
+/* The header row carries the spacing, so the title drops its own */
+.breakdown-chart-header .section-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--text-bright);
 }
 
 .breakdown-chart-body {
@@ -94,15 +86,6 @@
 }
 
 @media (max-width: 768px) {
-  .breakdown-chart-container {
-    padding: 12px;
-    margin-bottom: 16px;
-  }
-
-  .breakdown-chart-header h2 {
-    font-size: 18px;
-  }
-
   .breakdown-chart-body {
     flex-direction: column;
     align-items: stretch;

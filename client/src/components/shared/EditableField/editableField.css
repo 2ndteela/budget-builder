@@ -26,9 +26,9 @@ td > .editable-field {
   color: var(--text-primary);
   padding: 4px 8px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-family: inherit;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .date-trigger-button:hover {
@@ -44,11 +44,11 @@ td > .editable-field {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  z-index: 1000;
+  z-index: var(--z-popover);
   background-color: var(--surface-panel);
   border: 1px solid var(--field-border);
   padding: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-popover);
   min-width: 240px;
 }
 

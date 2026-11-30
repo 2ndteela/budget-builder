@@ -1,6 +1,5 @@
 import './suggestedExpenses.css'
 import { useState, useEffect, useCallback } from 'react'
-import CompressedButton from '../../../../shared/CompressedButton/CompressedButton'
 import { MdRemove, MdAdd } from 'react-icons/md'
 import SuggestedExpenseCard from '../../../../shared/SuggestedExpenseCard/SuggestedExpenseCard'
 
@@ -25,13 +24,10 @@ export default function SuggestedExpenses({ suggestions = [], onAdd, onCleared }
     <div className='suggestions-container'>
       <div className='suggestions-header'>
         <h4>Suggested Expenses</h4>
-        <CompressedButton
-          color='gray'
-          Icon={hideSuggestions ? MdAdd : MdRemove}
-          onClick={() => setHideSuggestions((hidden) => !hidden)}
-        >
+        <button className='btn-icon btn-gray' onClick={() => setHideSuggestions((hidden) => !hidden)}>
+          {hideSuggestions ? <MdAdd /> : <MdRemove />}
           {hideSuggestions ? 'Show Suggestions' : 'Hide Suggestions'}
-        </CompressedButton>
+        </button>
       </div>
       {/* Hidden rather than unmounted so each card keeps track of what was added or dismissed */}
       <div className='suggestion-cards' hidden={hideSuggestions}>

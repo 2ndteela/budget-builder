@@ -7,18 +7,17 @@
   background-color: var(--bg-secondary, var(--color-gray-secondary));
   cursor: pointer;
   transition: filter 0.2s, background-color 0.2s;
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
-/* opacity: 1 cancels the global button:hover fade — chips brighten instead */
+/* Chips sit on dark fills, so they brighten on hover where other buttons darken */
 .category-chip:hover {
   filter: brightness(1.5);
-  opacity: 1;
 }
 
 .category-chip.selected {
-  background-color: var(--bg-primary, var(--color-gray-primary));
-  color: #fff;
+  background-color: var(--bg-strong, var(--color-gray-button));
+  color: var(--text-on-fill);
 }
 
 .category-chip.selected:hover {

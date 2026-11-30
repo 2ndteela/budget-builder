@@ -113,9 +113,9 @@ export default function Transactions() {
       )}
       <div className='transactions-container'>
         <div id='transactions-table-options'>
-          <div>
-            <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center' }} >
-              <label className='filter-label'>Categories</label>
+          <div style={{ width: '100%' }} >
+            <div id="transactions-table-filtering-header">
+              <label className='filter-label'>Filters</label>
               <div id='new-transactions-options'>
                 <FileUpload onImport={handleCsvImport} />
                 <CreateNewTransaction />
@@ -142,8 +142,8 @@ export default function Transactions() {
                   />
                 ))}
               </div>
-              <div className='filters-container' >
-                <ClearableInput width="300px" value={textFilter} onChange={({ target }) => setTextFilter(target.value)} label="Filter Transactions" />
+              <div className='filtered-input-container' >
+                <ClearableInput value={textFilter} onChange={({ target }) => setTextFilter(target.value)} label="Filter Transactions" />
               </div>
               {hasFilters && (
                 <button id='clear-filters-button' className='btn-gray' onClick={clearFilters}>Clear Filters</button>

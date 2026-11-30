@@ -7,21 +7,25 @@
   box-sizing: border-box;
 }
 
-/* Default button: blue, sharp corners. Override color with .btn-red/.btn-green/.btn-gray */
+/* Default button: blue, sharp corners. Override color with .btn-red/.btn-green/.btn-gray.
+   Fills use the --color-*-button shades, which hold white text at 4.5:1 or better, and the
+   weight is raised off the body's 300 so labels don't thin out against the fill. */
 button {
-  background-color: var(--color-blue-primary);
-  color: #E0E0E0;
+  background-color: var(--color-blue-button);
+  color: #FFFFFF;
   border: none;
   border-radius: 0;
   padding: 8px 16px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: filter 0.2s;
 }
 
+/* Darken on hover: fading or lightening the fill would cut the label's contrast */
 button:hover {
-  opacity: 0.8;
+  filter: brightness(0.88);
 }
 
 button:disabled {
@@ -29,10 +33,17 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Keyboard focus ring for everything interactive. :focus-visible skips mouse clicks. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .btn-icon {
   display: flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 /* Shared field chrome: every input/select/textarea in the app starts here so
@@ -46,20 +57,25 @@ textarea {
   color: var(--text-primary);
   padding: 8px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  outline: none;
   border-color: var(--field-border-focus);
+}
+
+/* Fields already show focus with their border; the ring is only for keyboard users elsewhere */
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #888;
-  opacity: 0.7;
+  color: var(--text-subtle);
 }
 
 input[type="number"] {
@@ -74,8 +90,17 @@ input[type="checkbox"] {
   accent-color: var(--color-blue-primary);
 }
 
+/* The native arrow can't be positioned, so draw our own and inset it from the edge.
+   Rules that reset padding on a select must keep padding-right for it (32px default).
+   The chevron color matches --text-muted; a data URI can't read custom properties. */
 select {
   cursor: pointer;
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ADADAD' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 11px 8px;
 }
 
 /* Native dropdown lists don't inherit the dark surface, so set it explicitly. */
@@ -96,15 +121,15 @@ thead {
 
 th {
   padding: 8px 12px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-muted);
 }
 
 td {
   padding: 8px 12px;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
 /* Semantic amount colors, used by every summary and report surface. */
@@ -117,84 +142,137 @@ td {
 }
 
 .btn-blue {
-  background-color: var(--color-blue-primary);
+  background-color: var(--color-blue-button);
 }
 
 .btn-red {
-  background-color: var(--color-red-primary);
+  background-color: var(--color-red-button);
 }
 
 .btn-green {
-  background-color: var(--color-green-primary);
+  background-color: var(--color-green-button);
 }
 
 .btn-yellow {
-  background-color: var(--color-yellow-primary);
+  background-color: var(--color-yellow-button);
 }
 
 .btn-purple {
-  background-color: var(--color-purple-primary);
+  background-color: var(--color-purple-button);
 }
 
 .btn-pink {
-  background-color: var(--color-pink-primary);
+  background-color: var(--color-pink-button);
 }
 
 .btn-orange {
-  background-color: var(--color-orange-primary);
+  background-color: var(--color-orange-button);
 }
 
 .btn-teal {
-  background-color: var(--color-teal-primary);
+  background-color: var(--color-teal-button);
 }
 
 .btn-gray {
-  background-color: var(--color-gray-primary);
+  background-color: transparent;
+}
+
+/* A raised block on the page, e.g. a chart or summary, with its title */
+.section {
+  padding: 20px;
+  background: var(--surface-raised);
+  margin-bottom: 30px;
+}
+
+.section-title {
+  margin: 0 0 20px 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-bright);
+}
+
+/* Modal dialog: full-screen dimmed backdrop with a centered panel */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--backdrop);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: var(--z-modal);
+}
+
+.dialog {
+  background-color: var(--surface-panel);
+  padding: 24px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  color: var(--text-bright);
 }
 
 /* Universal color theme classes */
 :root {
   --color-blue-primary: #2563EB;
+  --color-blue-button: #1D4ED8;
   --color-blue-secondary: #16223F;
   --color-blue-transparent: rgba(37, 99, 235, 0.2);
   --color-blue-transparent-hover: rgba(37, 99, 235, 0.3);
 
   --color-red-primary: #DC2626;
+  --color-red-button: #B91C1C;
   --color-red-secondary: #3B1414;
   --color-red-transparent: rgba(220, 38, 38, 0.2);
   --color-red-transparent-hover: rgba(220, 38, 38, 0.3);
 
   --color-green-primary: #16A34A;
+  --color-green-button: #15803D;
   --color-green-secondary: #102A19;
   --color-green-transparent: rgba(22, 163, 74, 0.2);
   --color-green-transparent-hover: rgba(22, 163, 74, 0.3);
 
   --color-yellow-primary: #CA8A04;
+  --color-yellow-button: #A16207;
   --color-yellow-secondary: #332506;
   --color-yellow-transparent: rgba(202, 138, 4, 0.2);
   --color-yellow-transparent-hover: rgba(202, 138, 4, 0.3);
 
   --color-purple-primary: #7C3AED;
+  --color-purple-button: #6D28D9;
   --color-purple-secondary: #241640;
   --color-purple-transparent: rgba(124, 58, 237, 0.2);
   --color-purple-transparent-hover: rgba(124, 58, 237, 0.3);
 
   --color-pink-primary: #DB2777;
+  --color-pink-button: #BE185D;
   --color-pink-secondary: #3B0F23;
   --color-pink-transparent: rgba(219, 39, 119, 0.2);
   --color-pink-transparent-hover: rgba(219, 39, 119, 0.3);
 
   --color-orange-primary: #EA580C;
+  --color-orange-button: #C2410C;
   --color-orange-secondary: #3B1A08;
   --color-orange-transparent: rgba(234, 88, 12, 0.2);
   --color-orange-transparent-hover: rgba(234, 88, 12, 0.3);
 
   --color-teal-primary: #0D9488;
+  --color-teal-button: #0F766E;
   --color-teal-secondary: #06302C;
   --color-teal-transparent: rgba(13, 148, 136, 0.2);
   --color-teal-transparent-hover: rgba(13, 148, 136, 0.3);
 
   --color-gray-primary: #2C2C2C;
+  --color-gray-button: #383838;
   --color-gray-secondary: #1E1E1E;
   --color-gray-transparent: rgba(255, 255, 255, 0.05);
   --color-gray-transparent-hover: rgba(255, 255, 255, 0.06);
@@ -218,13 +296,46 @@ td {
 
   --text-bright: #F5F5F5;
   --text-primary: #E0E0E0;
-  --text-muted: #999;
-  --text-subtle: #666;
+  /* Muted and subtle both hold 4.5:1 on --surface-panel, the lightest surface they sit on */
+  --text-muted: #ADADAD;
+  --text-subtle: #949494;
+  --text-on-fill: #FFFFFF;
+  /* Search hits inside text */
+  --text-match: var(--color-positive);
+
+  --focus-ring: #60A5FA;
+
+  /* Overlays */
+  --backdrop: rgba(0, 0, 0, 0.7);
+  --shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+  /* Stacking: sticky bars < dropdowns < modals < popovers, which can open from inside a modal */
+  --z-sticky: 5;
+  --z-dropdown: 100;
+  --z-modal: 1000;
+  --z-popover: 1100;
+
+  /* Type scale */
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 }
 
 /* Universal background color utility classes */
 .color-blue {
   --bg-primary: var(--color-blue-primary);
+  --bg-strong: var(--color-blue-button);
   --bg-secondary: var(--color-blue-secondary);
   --bg-transparent: var(--color-blue-transparent);
   --bg-transparent-hover: var(--color-blue-transparent-hover);
@@ -232,6 +343,7 @@ td {
 
 .color-red {
   --bg-primary: var(--color-red-primary);
+  --bg-strong: var(--color-red-button);
   --bg-secondary: var(--color-red-secondary);
   --bg-transparent: var(--color-red-transparent);
   --bg-transparent-hover: var(--color-red-transparent-hover);
@@ -239,6 +351,7 @@ td {
 
 .color-green {
   --bg-primary: var(--color-green-primary);
+  --bg-strong: var(--color-green-button);
   --bg-secondary: var(--color-green-secondary);
   --bg-transparent: var(--color-green-transparent);
   --bg-transparent-hover: var(--color-green-transparent-hover);
@@ -246,6 +359,7 @@ td {
 
 .color-yellow {
   --bg-primary: var(--color-yellow-primary);
+  --bg-strong: var(--color-yellow-button);
   --bg-secondary: var(--color-yellow-secondary);
   --bg-transparent: var(--color-yellow-transparent);
   --bg-transparent-hover: var(--color-yellow-transparent-hover);
@@ -253,6 +367,7 @@ td {
 
 .color-purple {
   --bg-primary: var(--color-purple-primary);
+  --bg-strong: var(--color-purple-button);
   --bg-secondary: var(--color-purple-secondary);
   --bg-transparent: var(--color-purple-transparent);
   --bg-transparent-hover: var(--color-purple-transparent-hover);
@@ -260,6 +375,7 @@ td {
 
 .color-pink {
   --bg-primary: var(--color-pink-primary);
+  --bg-strong: var(--color-pink-button);
   --bg-secondary: var(--color-pink-secondary);
   --bg-transparent: var(--color-pink-transparent);
   --bg-transparent-hover: var(--color-pink-transparent-hover);
@@ -267,6 +383,7 @@ td {
 
 .color-orange {
   --bg-primary: var(--color-orange-primary);
+  --bg-strong: var(--color-orange-button);
   --bg-secondary: var(--color-orange-secondary);
   --bg-transparent: var(--color-orange-transparent);
   --bg-transparent-hover: var(--color-orange-transparent-hover);
@@ -274,6 +391,7 @@ td {
 
 .color-teal {
   --bg-primary: var(--color-teal-primary);
+  --bg-strong: var(--color-teal-button);
   --bg-secondary: var(--color-teal-secondary);
   --bg-transparent: var(--color-teal-transparent);
   --bg-transparent-hover: var(--color-teal-transparent-hover);
@@ -281,6 +399,7 @@ td {
 
 .color-gray {
   --bg-primary: var(--color-gray-primary);
+  --bg-strong: var(--color-gray-button);
   --bg-secondary: var(--color-gray-secondary);
   --bg-transparent: var(--color-gray-transparent);
   --bg-transparent-hover: var(--color-gray-transparent-hover);
@@ -288,6 +407,22 @@ td {
 
 /* Mobile responsive styles */
 @media (max-width: 768px) {
+  .section {
+    padding: 0;
+    padding-top: 8px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: var(--font-size-xl);
+    margin-bottom: 12px;
+  }
+
+  .dialog {
+    padding: 16px;
+    max-height: 92vh;
+  }
+
   button {
     min-height: 44px;
     padding: 10px 16px;
@@ -297,14 +432,14 @@ td {
   select,
   textarea {
     min-height: 44px;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
   }
 
   th {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
   }
 
   td {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
   }
 }

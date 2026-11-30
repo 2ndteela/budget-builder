@@ -49,7 +49,7 @@
   background-color: var(--color-green-transparent);
   color: var(--color-positive);
   padding: 2px 8px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   white-space: nowrap;
 }
 
@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: var(--font-size-xl);
   transition: opacity 0.3s;
 }
 
@@ -116,7 +116,7 @@
   align-items: center;
   gap: 8px;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-md);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -128,7 +128,7 @@
   }
 
   .category-action-btn {
-    font-size: 22px;
+    font-size: var(--font-size-3xl);
     padding: 8px;
     min-width: 44px;
     min-height: 44px;
