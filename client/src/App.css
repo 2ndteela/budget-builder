@@ -64,6 +64,10 @@ header {
   font-size: var(--font-size-md);
 }
 
+.range-toggle-button {
+  height: 40px;
+}
+
 .range-toggle-button.remove {
   padding: 6px 12px;
 }
