@@ -128,7 +128,7 @@ export default function ProjectedExpenses({ monthlyBudgetId }) {
 
   const createSuggestions = async () => {
     try {
-      const resp = await fetch('http://localhost:5102/projected-expenses/suggestions')
+      const resp = await fetch('/api/projected-expenses/suggestions')
       if (!resp.ok) throw new Error('Failed to fetch suggestions')
 
       const categories = await resp.json()

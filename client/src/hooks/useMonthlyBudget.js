@@ -5,8 +5,8 @@ import {
 } from '@tanstack/react-query'
 
 export default function useMonthlyBudget(startDate, endDate) {
-  const baseURL = 'http://localhost:5102/monthly-budget'
-  const expensesURL = 'http://localhost:5102/projected-expenses'
+  const baseURL = '/api/monthly-budget'
+  const expensesURL = '/api/projected-expenses'
   const queryClient = useQueryClient()
   const queryKey = ['monthly-budget', startDate, endDate]
 

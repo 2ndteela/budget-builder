@@ -4,7 +4,7 @@ import {
   useQueryClient
 } from '@tanstack/react-query'
 
-const baseURL = 'http://localhost:5102/category'
+const baseURL = '/api/category'
 
 export default function useCategories() {
   const queryClient = useQueryClient()

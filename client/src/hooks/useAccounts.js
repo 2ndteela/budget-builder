@@ -4,7 +4,7 @@ import {
   useQueryClient
 } from '@tanstack/react-query'
 
-const baseURL = 'http://localhost:5102/accounts'
+const baseURL = '/api/accounts'
 
 export default function useAccounts() {
   const queryClient = useQueryClient()
