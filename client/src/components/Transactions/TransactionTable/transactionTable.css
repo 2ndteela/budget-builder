@@ -17,7 +17,7 @@
   padding: 12px 16px;
   text-align: left;
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .transactions-table td {
@@ -26,7 +26,7 @@
 }
 
 .transactions-table tbody tr:not([class*="color-"]):hover {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
 }
 
 .amount-cell,
@@ -88,7 +88,7 @@
 .bulk-assign-bar {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: var(--z-sticky);
   display: flex;
   gap: 12px;
   align-items: center;
@@ -99,18 +99,18 @@
 
 .bulk-assign-count {
   color: var(--text-bright);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
 
 .bulk-assign-bar select {
   min-width: 220px;
-  padding: 6px 8px;
+  padding: 6px 32px 6px 8px;
 }
 
 .bulk-assign-warning {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
 }
 
 .transactions-table .total-row td {
@@ -133,7 +133,7 @@
 }
 
 .transactions-table tbody tr[class*="color-"]:hover {
-  background: linear-gradient(90deg, var(--bg-transparent-hover) 0%, rgba(255, 255, 255, 0.01) 100%);
+  background: linear-gradient(90deg, var(--bg-transparent-hover) 0%, transparent 100%);
 }
 
 .transactions-table tbody tr td input[type="text"],
@@ -147,6 +147,11 @@
   box-sizing: border-box;
 }
 
+.transactions-table tbody tr td select,
+.transactions-table tbody tr td .editable-field select {
+  padding-right: 32px;
+}
+
 .actions-cell {
   text-align: right;
   white-space: nowrap;
@@ -155,7 +160,7 @@
 .row-action-button {
   background: none;
   padding: 4px 8px;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -170,7 +175,7 @@
 }
 
 .row-action-button:hover {
-  opacity: 0.7;
+  filter: brightness(0.88);
 }
 
 .assign-button {
@@ -194,7 +199,7 @@
   }
 
   .row-action-button {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     padding: 8px 12px;
     min-width: 44px;
     min-height: 44px;

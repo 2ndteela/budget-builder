@@ -34,8 +34,8 @@
   padding: 12px 24px;
   background: var(--surface-sunken);
   color: var(--text-muted);
-  font-weight: 600;
-  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   border-bottom: 2px solid var(--divider);
@@ -60,12 +60,12 @@
 
 .budget-value-col.positive {
   color: var(--color-positive);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .budget-value-col.negative {
   color: var(--color-negative);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .budget-builder .expansion-panel-body {
@@ -93,7 +93,7 @@
 
   .budget-table-header {
     padding: 10px 16px;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
   }
 
   .budget-value-col {

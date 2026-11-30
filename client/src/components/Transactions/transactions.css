@@ -22,6 +22,10 @@
   flex-direction: column;
 }
 
+.filtered-input-container {
+  width: 500px;
+}
+
 .filter-group {
   display: flex;
   flex-wrap: wrap;
@@ -34,8 +38,8 @@
 
 .filter-label {
   color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   margin-right: 4px;
 }
 
@@ -54,6 +58,13 @@
   max-width: 100%;
 }
 
+#transactions-table-filtering-header {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
 @media (max-width: 768px) {
   .transactions-container {
     gap: 12px;
@@ -64,29 +75,34 @@
     gap: 12px;
   }
 
-  #new-transactions-options {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  #new-transactions-options button {
-    width: 100%;
-  }
-
   .filters-container {
     gap: 12px;
+    width: 100%;
+    padding: 0 8px;
   }
 
-  .filter-group {
-    flex-direction: column;
-    align-items: stretch;
-  }
 
   .filters-container .new-transaction-wrapper {
     margin-left: 0;
   }
 
   #filter-transactions {
+    width: 100%;
+  }
+
+  #transactions-table-filtering-header {
+    padding: 8px;
+    padding-top: 16px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  #transactions-table-filtering-header label {
+    padding-top: 24px;
+  }
+
+
+  .filtered-input-container {
     width: 100%;
   }
 }

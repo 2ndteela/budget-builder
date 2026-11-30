@@ -1,46 +1,8 @@
-#upload-file-button {
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  max-height: 32px;
-}
-
-.csv-mapping-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.csv-mapping-dialog {
-  background-color: var(--surface-panel);
-  padding: 24px;
-  max-width: 600px;
-  width: 90%;
-  max-height: 80vh;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.csv-mapping-dialog h2 {
-  margin: 0;
-  color: var(--text-primary);
-}
-
+/* Backdrop and panel come from the shared .dialog-backdrop/.dialog in index.css */
 .csv-mapping-dialog h3 {
   margin: 0 0 12px 0;
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: var(--font-size-lg);
 }
 
 .mapping-section {
@@ -65,7 +27,7 @@
 .mapping-row label,
 .mapping-row span {
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
 .mapping-row select {
@@ -75,7 +37,7 @@
 .mapping-warning {
   margin: 0;
   color: var(--color-orange-primary);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.4;
 }
 
@@ -100,5 +62,5 @@
 
 .mapping-row .mapping-detail {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }

@@ -1,5 +1,4 @@
 import { useState, useCallback, useMemo, useRef } from 'react'
-import CompressedButton from '../../../../shared/CompressedButton/CompressedButton'
 import { MdAutoAwesome, MdClose, MdAdd, MdSort } from 'react-icons/md'
 import SuggestedExpenses from '../SuggestedExpenses/SuggestedExpenses'
 import ProjectedExpenseCard from './ProjectedExpenseCard'
@@ -187,23 +186,19 @@ export default function ProjectedExpenses({ monthlyBudgetId }) {
         <h4>Projected Expenses</h4>
         <div className='row-container'>
           {suggestedExpenses.length === 0 && (
-            <CompressedButton color='teal' Icon={MdAutoAwesome} onClick={createSuggestions}>
+            <button className='btn-icon btn-teal' onClick={createSuggestions}>
+              <MdAutoAwesome />
               Create Suggestions
-            </CompressedButton>
+            </button>
           )}
-          <CompressedButton
-            color='gray'
-            Icon={MdSort}
-            onClick={() => setSortField((field) => field === 'name' ? 'total' : 'name')}
-          >
+          <button className='btn-icon btn-gray' onClick={() => setSortField((field) => field === 'name' ? 'total' : 'name')}>
+            <MdSort />
             {`Sort: ${SORT_LABELS[sortField]}`}
-          </CompressedButton>
-          <CompressedButton
-            onClick={() => showNewExpense ? handleCancelNewExpense() : setShowNewExpense(true)}
-            Icon={showNewExpense ? MdClose : MdAdd}
-          >
+          </button>
+          <button className='btn-icon' onClick={() => showNewExpense ? handleCancelNewExpense() : setShowNewExpense(true)}>
+            {showNewExpense ? <MdClose /> : <MdAdd />}
             {showNewExpense ? 'Cancel' : 'New Expense'}
-          </CompressedButton>
+          </button>
         </div>
       </div>
       {showNewExpense && (

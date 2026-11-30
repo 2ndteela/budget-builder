@@ -11,7 +11,7 @@
 
 .suggestions-header h4 {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--text-muted);

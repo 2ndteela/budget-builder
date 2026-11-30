@@ -72,8 +72,8 @@ export default function DuplicatedTransactionsDialog({ inDatabaseTransactions, n
   if (!conflict) return null
 
   return (
-    <div className='csv-mapping-overlay'>
-      <div className='csv-mapping-dialog'>
+    <div className='dialog-backdrop'>
+      <div className='dialog csv-mapping-dialog'>
         <h2>Resolve Conflicts ({remaining} to review)</h2>
 
         <TransactionSummary

@@ -29,18 +29,18 @@
 
 .waterfall-trigger-content label {
   display: block;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
   margin-bottom: 4px;
 }
 
 .waterfall-value {
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
 .waterfall-caret {
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   color: var(--text-muted);
   transition: transform 0.2s;
 }
@@ -53,7 +53,7 @@
 .waterfall-menu {
   /* Portaled to body; top/left are set from the trigger's position in placeMenu */
   position: fixed;
-  z-index: 1101;
+  z-index: calc(var(--z-popover) + 1);
   display: flex;
 }
 
@@ -62,7 +62,7 @@
   min-width: 200px;
   background-color: var(--surface-raised);
   border: 1px solid var(--divider);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-popover);
 }
 
 .waterfall-options>div {
@@ -76,13 +76,13 @@
   padding: 10px 12px;
   cursor: pointer;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-md);
   transition: background-color 0.2s;
   border-left: 3px solid transparent;
 }
 
 .waterfall-option:not([class*="color-"]):hover {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
 }
 
 /* Color options with left bar and gradient hover */
@@ -91,11 +91,11 @@
 }
 
 .waterfall-option[class*="color-"]:hover {
-  background: linear-gradient(90deg, var(--bg-transparent-hover) 0%, rgba(255, 255, 255, 0.01) 100%);
+  background: linear-gradient(90deg, var(--bg-transparent-hover) 0%, transparent 100%);
 }
 
 .waterfall-option svg {
-  font-size: 14px;
+  font-size: var(--font-size-md);
   color: var(--text-muted);
   flex-shrink: 0;
   margin-left: 8px;
@@ -116,8 +116,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  /* Above dialog overlays (z-index 1000) */
-  z-index: 1100;
+  z-index: var(--z-popover);
   background-color: transparent;
 }
 

@@ -1,7 +1,6 @@
 import { useMemo, useState, useEffect } from 'react'
 import { PieChart, Pie, Tooltip, ResponsiveContainer } from 'recharts'
 import { MdArrowBack } from 'react-icons/md'
-import CompressedButton from '../shared/CompressedButton/CompressedButton'
 import './breakDownChart.css'
 
 // A long tail of tiny slices is unreadable, so anything past this folds into "Other"
@@ -116,7 +115,7 @@ export default function BreakDownChart({ categories = [] }) {
   const slices = useMemo(() => selectedCategory
     ? buildTransactionSlices(selectedCategory, palette)
     : buildCategorySlices(categories, palette),
-  [categories, selectedCategory, palette])
+    [categories, selectedCategory, palette])
 
   const total = slices.reduce((sum, slice) => sum + slice.value, 0)
 
@@ -128,13 +127,13 @@ export default function BreakDownChart({ categories = [] }) {
   const canDrill = (slice) => !selectedCategory && !slice.isOther
 
   return (
-    <div className='breakdown-chart-container'>
+    <div className='section'>
       <div className='breakdown-chart-header'>
-        <h2>{selectedCategory ? `${selectedCategory.name} Breakdown` : 'Spending by Category'}</h2>
         {selectedCategory && (
-          <CompressedButton color='gray' Icon={MdArrowBack} onClick={() => setSelectedCategoryId(null)}>
+          <button className='btn-icon btn-gray' onClick={() => setSelectedCategoryId(null)}>
+            <MdArrowBack />
             All Categories
-          </CompressedButton>
+          </button>
         )}
       </div>
 

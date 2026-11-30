@@ -2,7 +2,7 @@
    is overridden to the neutral raised surface so every card reads the same below the header. */
 .suggested-expense-card details {
   background-color: var(--surface-panel);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-popover);
   margin-bottom: 0;
 }
 

@@ -42,13 +42,13 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .expense-amounts {
   white-space: nowrap;
-  font-size: 13px;
-  font-weight: normal;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
   color: var(--text-muted);
 }
 
@@ -137,7 +137,7 @@
   color: var(--text-primary);
   cursor: pointer;
   padding: 4px 8px;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   line-height: 1;
   opacity: 0;
   transition: opacity 0.3s;
@@ -150,7 +150,7 @@
 }
 
 .projected-expense-card-row .row-action-button:hover {
-  opacity: 0.7;
+  filter: brightness(0.88);
 }
 
 .empty-budget-message {
@@ -162,7 +162,7 @@
 
 .add-expense-button {
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
 }
 
 .new-expense-form {
@@ -194,9 +194,13 @@
 .new-expense-form input,
 .new-expense-form select {
   padding: 8px 12px;
-  background: var(--surface-panel);
+  background-color: var(--surface-panel);
   border: 1px solid var(--divider);
   color: var(--text-bright);
+}
+
+.new-expense-form select {
+  padding-right: 32px;
 }
 
 .new-expense-form button {
@@ -210,7 +214,7 @@
   }
 
   .projected-expense-card-row .row-action-button {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     padding: 8px 12px;
     min-width: 44px;
     min-height: 44px;

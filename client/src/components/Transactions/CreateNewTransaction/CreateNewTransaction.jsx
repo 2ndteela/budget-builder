@@ -4,7 +4,6 @@ import WaterfallSelector from '../../shared/WaterfallSelector/WaterfallSelector'
 import { formatBudgetMonth } from '../../../utilities/dateFormatting'
 import buildProjectedExpenseOptions from '../../../utilities/buildProjectedExpenseOptions'
 import './createNewTransaction.css'
-import CompressedButton from '../../shared/CompressedButton/CompressedButton'
 import { MdAdd } from 'react-icons/md'
 
 const createDefaultTransaction = (accounts, monthlyBudgets) => {
@@ -71,7 +70,10 @@ export default function CreateNewTransaction() {
 
   return (
     <div className='new-transaction-wrapper'>
-      <CompressedButton Icon={MdAdd} id='new-transaction-button' onClick={() => setIsOpen(!isOpen)}>Add Transaction</CompressedButton>
+      <button className='btn-icon' onClick={() => setIsOpen(!isOpen)}>
+        <MdAdd />
+        Add Transaction
+      </button>
       {isOpen && (
         <div className='new-transaction-menu'>
           <input

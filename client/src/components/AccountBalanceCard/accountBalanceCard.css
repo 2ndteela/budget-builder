@@ -1,0 +1,194 @@
+.account-balance-card {
+  background: var(--surface-panel);
+  padding: 16px;
+}
+
+.account-balance-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.account-balance-card-header h3 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-bright);
+}
+
+.account-balance-card-header button {
+  display: flex;
+  padding: 6px;
+}
+
+.account-balance-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-balance-card th {
+  padding: 6px 8px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--divider);
+}
+
+.account-balance-card td {
+  padding: 8px;
+  font-size: var(--font-size-md);
+  border-bottom: 1px solid var(--surface-hover);
+}
+
+.account-balance-card tr:last-child td {
+  border-bottom: none;
+}
+
+.account-balance-card th:first-child,
+.account-balance-card td:first-child {
+  text-align: left;
+}
+
+.account-balance-card th:not(:first-child),
+.account-balance-card td:not(:first-child) {
+  text-align: right;
+}
+
+.account-balance-card .account-balance-latest td {
+  font-weight: var(--font-weight-bold);
+  color: var(--text-bright);
+}
+
+.account-balance-card-empty {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.balance-dialog {
+  max-width: 720px;
+  gap: 16px;
+}
+
+.balance-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-dialog-header button,
+.balance-dialog-actions button {
+  display: inline-flex;
+  padding: 6px;
+}
+
+.balance-dialog-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.balance-dialog-add input[type="number"] {
+  width: 140px;
+}
+
+.balance-dialog-hint {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.balance-dialog-error {
+  margin: 0;
+  color: var(--color-negative);
+}
+
+.balance-dialog-table {
+  overflow-y: auto;
+}
+
+.balance-dialog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-dialog th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-panel);
+  padding: 6px 8px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--divider);
+}
+
+.balance-dialog td {
+  padding: 6px 8px;
+  font-size: var(--font-size-md);
+  border-bottom: 1px solid var(--surface-hover);
+}
+
+.balance-dialog th:first-child,
+.balance-dialog td:first-child {
+  text-align: left;
+}
+
+.balance-dialog th:not(:first-child),
+.balance-dialog td:not(:first-child) {
+  text-align: right;
+}
+
+.balance-dialog td input {
+  width: 100%;
+  max-width: 160px;
+  padding: 4px 6px;
+}
+
+.balance-dialog .account-balance-latest td {
+  font-weight: var(--font-weight-bold);
+  color: var(--text-bright);
+}
+
+.balance-dialog-actions {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.balance-dialog-actions form {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.balance-dialog-actions>button+button {
+  margin-left: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (max-width: 768px) {
+  .balance-dialog-add>* {
+    flex: 1 1 140px;
+  }
+}

@@ -28,9 +28,10 @@ details {
 
 details summary {
   width: 100%;
-  background-color: var(--bg-primary, var(--color-gray-primary));
+  /* The strong shade holds white text at 4.5:1; the primary hue is too bright behind text */
+  background-color: var(--bg-strong, var(--color-gray-primary));
   border: none;
-  color: var(--text-bright);
+  color: var(--text-on-fill);
   padding: 16px 24px;
   display: flex;
   justify-content: flex-start;
@@ -47,7 +48,7 @@ details summary::-webkit-details-marker {
 details summary::before {
   content: '▶';
   margin-right: 12px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   transition: transform 0.3s ease;
 }
 
@@ -55,10 +56,8 @@ details[open] summary::before {
   transform: rotate(90deg);
 }
 
-/* opacity: 1 cancels the global button:hover fade — headers brighten instead */
 details summary:hover {
   filter: brightness(1.2);
-  opacity: 1;
 }
 
 @media (max-width: 768px) {

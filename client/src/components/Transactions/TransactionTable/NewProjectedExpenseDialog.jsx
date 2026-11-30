@@ -53,8 +53,8 @@ export default function NewProjectedExpenseDialog({ transactions, budget, onSave
   }
 
   return (
-    <div className='csv-mapping-overlay'>
-      <div className='csv-mapping-dialog new-expense-dialog'>
+    <div className='dialog-backdrop'>
+      <div className='dialog csv-mapping-dialog new-expense-dialog'>
         <h2>New Projected Expense{budget ? ` — ${formatBudgetMonth(budget)}` : ''}</h2>
 
         <label className='new-expense-field'>
