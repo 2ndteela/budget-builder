@@ -24,9 +24,12 @@ function readPalette() {
   }
 }
 
+// On mobile the chart scrolls sideways instead of squeezing every day into the viewport
+const MOBILE_PX_PER_POINT = 16
+const MOBILE_MIN_WIDTH = 600
+const MOBILE_PX_PER_LABEL = 64
+
 export default function BurnUpChart({ dataPoints = [] }) {
-  // A multi-month range runs to a few hundred days, so thin the labels to keep them legible
-  const labelInterval = Math.max(0, Math.ceil(dataPoints.length / 12) - 1)
   const palette = useMemo(() => readPalette(), [])
   const [isMobile, setIsMobile] = useState(false)
 
@@ -37,9 +40,15 @@ export default function BurnUpChart({ dataPoints = [] }) {
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
+  const mobileWidth = Math.max(MOBILE_MIN_WIDTH, dataPoints.length * MOBILE_PX_PER_POINT)
+  // A multi-month range runs to a few hundred days, so thin the labels to keep them legible
+  const labelInterval = isMobile
+    ? Math.max(0, Math.ceil(MOBILE_PX_PER_LABEL / MOBILE_PX_PER_POINT) - 1)
+    : Math.max(0, Math.ceil(dataPoints.length / 12) - 1)
+
   return (
-    <div className="section">
-      <ResponsiveContainer width="100%" height={isMobile ? 300 : 400}>
+    <div className="section" style={isMobile ? { overflowX: 'auto' } : undefined}>
+      <ResponsiveContainer width={isMobile ? mobileWidth : '100%'} height={isMobile ? 300 : 400}>
         <LineChart
           data={dataPoints}
           margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
