@@ -1,0 +1,14 @@
+services:
+  budget-balancer:
+    build: .
+    image: budget-balancer:latest
+    container_name: budget-balancer
+    restart: unless-stopped
+    # Bound to localhost only; `tailscale serve --bg --https 8443 http://127.0.0.1:5102`
+    # on the host is the way in.
+    ports:
+      - "127.0.0.1:5102:8080"
+    volumes:
+      - ${BUDGET_DATA_DIR:-/srv/budget-balancer/data}:/data
+    # Shutdown checkpoints the SQLite write-ahead log; give it time before SIGKILL.
+    stop_grace_period: 30s

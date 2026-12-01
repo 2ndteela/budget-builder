@@ -1,5 +1,5 @@
 # Database files (SQLite file, its -wal/-shm sidecars, and manual backups)
-budget-server/db/
+server/db/
 *.db
 *.db-shm
 *.db-wal
@@ -13,5 +13,6 @@ budget-server/db/
 .idea/
 
 # Build artifacts
+client/.vite/
 bin/
 obj/

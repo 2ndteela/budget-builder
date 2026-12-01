@@ -6,7 +6,7 @@ using budget_server.Models;
 namespace budget_server.Controllers;
 
 [ApiController]
-[Route("account-balances")]
+[Route("api/account-balances")]
 public class AccountBalancesController : ControllerBase
 {
     private readonly BudgetContext _context;

@@ -1,0 +1,10 @@
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/.vite
+server/db
+.git
+.github
+.claude
+**/.DS_Store
