@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed background so the same art works as a maskable icon; the glyph stays inside the central safe zone. -->
+  <rect width="512" height="512" fill="#1D4ED8"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 150V372M176 372H336M150 180H362"/>
+    <path d="M150 180L112 272M150 180L188 272M362 180L324 272M362 180L400 272"/>
+  </g>
+  <circle cx="256" cy="148" r="18" fill="#FFFFFF"/>
+  <path d="M104 272H196A46 46 0 0 1 104 272Z" fill="#FFFFFF"/>
+  <path d="M316 272H408A46 46 0 0 1 316 272Z" fill="#FFFFFF"/>
+</svg>
