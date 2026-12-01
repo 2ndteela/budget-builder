@@ -1,3 +1,5 @@
+name: budget-balancer
+
 services:
   budget-balancer:
     build: .
