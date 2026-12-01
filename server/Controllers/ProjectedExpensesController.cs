@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 namespace budget_server.Controllers;
 
 [ApiController]
-[Route("projected-expenses")]
+[Route("api/projected-expenses")]
 public class ProjectedExpensesController : ControllerBase
 {
   private readonly BudgetContext _context;

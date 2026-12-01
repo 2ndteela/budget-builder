@@ -7,7 +7,7 @@ using budget_server.Models.DTOs;
 namespace budget_server.Controllers;
 
 [ApiController]
-[Route("transactions")]
+[Route("api/transactions")]
 public class TransactionsController : ControllerBase
 {
   private readonly BudgetContext _context;

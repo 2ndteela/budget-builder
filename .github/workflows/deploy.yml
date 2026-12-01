@@ -1,0 +1,44 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys against the server at once.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+        working-directory: client
+      - run: npm run lint
+        working-directory: client
+      - run: npx vitest run
+        working-directory: client
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet build server -c Release
+
+  # Runs on the self-hosted runner installed on the Ubuntu server. Only push/dispatch
+  # trigger this workflow, so code from pull requests never executes on that machine.
+  deploy:
+    needs: test
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build --remove-orphans
+      - run: docker image prune -f

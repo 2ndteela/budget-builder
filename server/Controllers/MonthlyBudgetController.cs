@@ -7,7 +7,7 @@ using budget_server.Models.DTOs;
 namespace budget_server.Controllers;
 
 [ApiController]
-[Route("monthly-budget")]
+[Route("api/monthly-budget")]
 public class MonthlyBudgetController : ControllerBase
 {
   private readonly BudgetContext _context;

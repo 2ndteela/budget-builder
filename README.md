@@ -5,7 +5,7 @@ Budget tracking application with C# backend and React frontend.
 ## Prerequisites
 
 - **Node.js & npm**: [Download and install](https://nodejs.org/) (LTS version recommended)
-- **.NET SDK 8.0+**: [Download and install](https://dotnet.microsoft.com/download)
+- **.NET SDK 11.0+**: [Download and install](https://dotnet.microsoft.com/download)
 
 Verify installations:
 ```bash
@@ -59,3 +59,36 @@ This builds both projects and starts them on the host network.
 The SQLite database lives in `server/db/`, along with the `-wal`/`-shm` sidecars SQLite creates while a connection is open. The whole directory is gitignored - each user creates their own local database via migrations.
 
 Stop the server with Ctrl-C rather than killing it: shutdown checkpoints the write-ahead log back into `budget.db` and closes the connection pool, which is what lets SQLite delete the sidecar files. They also persist for as long as any other client (e.g. DB Browser for SQLite) holds the database open.
+
+## Deployment
+
+Production runs as a single Docker container: the server serves the API under `/api` and the built client from `wwwroot`. Pushing to `main` runs lint, tests and a server build on GitHub, then the self-hosted runner on the server rebuilds and restarts the container (`.github/workflows/deploy.yml`).
+
+The database lives on the host at `/srv/budget-balancer/data` (override with `BUDGET_DATA_DIR`), mounted into the container at `/data`. The container is bound to `127.0.0.1:5102`; Tailscale serves it to the tailnet.
+
+### One-time server setup
+
+1. Install Docker Engine and the Compose plugin.
+2. Install a GitHub Actions runner (repo Settings → Actions → Runners → New self-hosted runner, Linux), then run it as a service and give it Docker access:
+   ```bash
+   sudo ./svc.sh install <runner-user> && sudo ./svc.sh start
+   sudo usermod -aG docker <runner-user>   # then restart the runner service
+   ```
+3. Copy your local database to the server (from this repo, on your machine):
+   ```bash
+   scripts/migrate-db.sh user@server
+   ```
+   If the server already has a database, `FORCE=1 scripts/migrate-db.sh user@server` keeps it as `budget.db.replaced-<timestamp>` and swaps yours in.
+4. Push to `main` (or run the workflow manually) to deploy.
+5. Expose it on the tailnet:
+   ```bash
+   tailscale serve --bg --https 8443 http://127.0.0.1:5102
+   ```
+   The app is then at `https://<hostname>.<tailnet>.ts.net:8443`. (`sudo tailscale set --operator=$USER` once lets you run `tailscale serve` without sudo.)
+
+### Backups
+
+The whole dataset is one SQLite file. A nightly snapshot from the host's crontab:
+```bash
+0 3 * * * sqlite3 /srv/budget-balancer/data/budget.db ".backup /srv/budget-balancer/backups/budget-$(date +\%F).db"
+```

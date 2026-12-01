@@ -10,21 +10,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 
-// Add CORS
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowReactApp",
-        policy =>
-        {
-            policy.AllowAnyOrigin()
-                .AllowAnyHeader()
-                .AllowAnyMethod();
-        });
-});
-
 // Add SQLite database. The file and its -wal/-shm sidecars live in db/ to keep them
-// out of the project root; the whole directory is gitignored.
-var databaseDirectory = Path.Combine(builder.Environment.ContentRootPath, "db");
+// out of the project root; the whole directory is gitignored. Deployments set DataDirectory
+// to a mounted volume so the database survives the container being rebuilt.
+var databaseDirectory = builder.Configuration["DataDirectory"]
+    ?? Path.Combine(builder.Environment.ContentRootPath, "db");
 Directory.CreateDirectory(databaseDirectory);
 builder.Services.AddDbContext<BudgetContext>(options =>
     options.UseSqlite($"Data Source={Path.Combine(databaseDirectory, "budget.db")}"));
@@ -62,40 +52,19 @@ using (var scope = app.Services.CreateScope())
     await BudgetDefaults.GetUnassignedCategoryAsync(context);
 }
 
-// Configure the HTTP request pipeline.
+// The API lives under /api and the built client is served from wwwroot, so the browser
+// only ever talks to one origin. Unknown /api paths get a 404 instead of falling through
+// to index.html, which the client would otherwise try to parse as JSON.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
-
-app.UseCors("AllowReactApp");
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapControllers();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+app.Map("api/{**rest}", () => Results.NotFound());
+app.MapFallbackToFile("index.html");
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
