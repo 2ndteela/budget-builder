@@ -1,5 +1,5 @@
 #!/bin/sh
-# Weekly SQLite snapshots. Checks hourly and takes a backup whenever the newest one is
+# Weekly SQLite snapshots. Checks every 12 hours and takes a backup whenever the newest one is
 # at least 7 days old, so a backup missed while the server was off happens on next start.
 # Keeps the 12 most recent backups plus the first backup of each of the last 12 months.
 set -u
@@ -32,5 +32,5 @@ while true; do
     backup
     prune
   fi
-  sleep 3600
+  sleep 43200
 done

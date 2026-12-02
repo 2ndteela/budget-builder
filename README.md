@@ -88,7 +88,7 @@ The database lives on the host at `/srv/budget-balancer/data` (override with `BU
 
 ### Backups
 
-The `backup` service in `docker-compose.yml` takes a weekly, gzipped snapshot of the database into `/srv/budget-balancer/backups` (override with `BUDGET_BACKUP_DIR`). It checks hourly and backs up whenever the newest snapshot is 7 or more days old, so a week missed while the server was off is made up on the next start. It keeps the 12 most recent snapshots plus the first one from each of the last 12 months. Each snapshot is integrity-checked before it is kept.
+The `backup` service in `docker-compose.yml` takes a weekly, gzipped snapshot of the database into `/srv/budget-balancer/backups` (override with `BUDGET_BACKUP_DIR`). It checks every 12 hours and backs up whenever the newest snapshot is 7 or more days old, so a week missed while the server was off is made up on the next start. It keeps the 12 most recent snapshots plus the first one from each of the last 12 months. Each snapshot is integrity-checked before it is kept.
 
 The backups directory must be writable by UID 1654. Create it once with:
 ```bash
