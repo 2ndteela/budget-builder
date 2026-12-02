@@ -88,7 +88,17 @@ The database lives on the host at `/srv/budget-balancer/data` (override with `BU
 
 ### Backups
 
-The whole dataset is one SQLite file. A nightly snapshot from the host's crontab:
+The `backup` service in `docker-compose.yml` takes a weekly, gzipped snapshot of the database into `/srv/budget-balancer/backups` (override with `BUDGET_BACKUP_DIR`). It checks every 12 hours and backs up whenever the newest snapshot is 7 or more days old, so a week missed while the server was off is made up on the next start. It keeps the 12 most recent snapshots plus the first one from each of the last 12 months. Each snapshot is integrity-checked before it is kept.
+
+The backups directory must be writable by UID 1654. Create it once with:
 ```bash
-0 3 * * * sqlite3 /srv/budget-balancer/data/budget.db ".backup /srv/budget-balancer/backups/budget-$(date +\%F).db"
+docker run --rm -v /srv/budget-balancer:/srv busybox sh -c "mkdir -p /srv/backups && chown 1654:1654 /srv/backups"
+```
+
+To restore, stop the app, unzip a snapshot over the database, and start it again:
+```bash
+docker stop budget-balancer
+docker run --rm -v /srv/budget-balancer:/srv busybox sh -c \
+  "gunzip -c /srv/backups/budget-YYYY-MM-DD.db.gz > /srv/data/budget.db && rm -f /srv/data/budget.db-wal /srv/data/budget.db-shm && chown 1654:1654 /srv/data/budget.db"
+docker start budget-balancer
 ```
