@@ -14,3 +14,14 @@ services:
       - ${BUDGET_DATA_DIR:-/srv/budget-balancer/data}:/data
     # Shutdown checkpoints the SQLite write-ahead log; give it time before SIGKILL.
     stop_grace_period: 30s
+
+  # Weekly gzipped snapshots of the database into BUDGET_BACKUP_DIR (see backup/backup.sh).
+  backup:
+    build: ./backup
+    image: budget-balancer-backup:latest
+    container_name: budget-balancer-backup
+    restart: unless-stopped
+    init: true
+    volumes:
+      - ${BUDGET_DATA_DIR:-/srv/budget-balancer/data}:/data
+      - ${BUDGET_BACKUP_DIR:-/srv/budget-balancer/backups}:/backups
